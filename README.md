@@ -3,7 +3,9 @@
 A small FastAPI and PostgreSQL service with a deliberate bug.
 You need Python 3.10+ and Docker.
 
-## Lab 1: the last item is sold more than once
+## Overselling (Lab 2 in the blog)
+
+The fix is on the `solution` branch. Try it yourself first.
 
 1. Start the database: `docker compose up -d`
 2. Create an environment: `python -m venv .venv`
