@@ -1,9 +1,0 @@
-services:
-  db:
-    image: postgres:17
-    environment:
-      POSTGRES_USER: lab
-      POSTGRES_PASSWORD: lab
-      POSTGRES_DB: lab
-    ports:
-      - "5433:5432"
