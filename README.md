@@ -107,3 +107,5 @@ This lab goes with my study notes on *Designing Data-Intensive Applications*,
 2nd edition, by Martin Kleppmann and Chris Riccomini. The topic is covered in
 chapter 8, on transactions. The project is independent and contains no text
 from the book.
+
+Read the full guide: [Data-Intensive Backends: Theory and Practice](https://janmajay.de/blogs/data-intensive-backends.html)
