@@ -22,22 +22,21 @@ app = FastAPI(lifespan=lifespan)
 def buy(product_id: int):
     # One transaction: commits when the block ends, rolls back on an exception.
     with pool.connection() as conn:
-        # TODO (Lab 1): this code sells the last item more than once. Why?
-        row = conn.execute(
-            "SELECT stock FROM products WHERE id = %s", (product_id,)
-        ).fetchone()
+        # Check and subtract in one statement, so no request uses an old number.
+        cur = conn.execute(
+            "UPDATE products SET stock = stock - 1 WHERE id = %s AND stock > 0",
+            (product_id,),
+        )
 
-        if row is None:
-            raise HTTPException(404, "No such product")
-
-        stock = row[0]
-        if stock <= 0:
+        if cur.rowcount == 0:
+            # Nothing changed: either no such product, or it is sold out.
+            exists = conn.execute(
+                "SELECT 1 FROM products WHERE id = %s", (product_id,)
+            ).fetchone()
+            if exists is None:
+                raise HTTPException(404, "No such product")
             raise HTTPException(409, "Sold out")
 
-        conn.execute(
-            "UPDATE products SET stock = %s WHERE id = %s",
-            (stock - 1, product_id),
-        )
         order = conn.execute(
             "INSERT INTO orders (product_id) VALUES (%s) RETURNING id",
             (product_id,),
